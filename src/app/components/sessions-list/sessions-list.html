@@ -1,0 +1,17 @@
+<div class="session-list-container">
+  <h2 class="sessions-heading">Select a session time</h2>
+  <div class="sessions-grid">
+    @for (session of sessions(); track session.id) {
+    <mat-card class="session-card" (click)="onSessionClick(session.id)">
+      <mat-card-content class="time-box">
+        <mat-icon color="primary">access_time</mat-icon>
+        <span class="session-time-text">{{ session.time }}</span>
+      </mat-card-content>
+      <span
+        >Available Seats: {{ availableSeats()[sessions().indexOf(session)] }} from
+        {{ totalSeats()[sessions().indexOf(session)] }}</span
+      >
+    </mat-card>
+    }
+  </div>
+</div>

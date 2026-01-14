@@ -1,0 +1,94 @@
+@if (open() && session()) {
+<div class="modal-backdrop" (click)="handleClose()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="modal-header">
+      <h2 class="modal-title">Booking Tickets</h2>
+    </div>
+
+    <!-- Content -->
+    <div class="modal-content">
+      <!-- Booking info -->
+      <div class="booking-info">
+        <div class="info-item">
+          <mat-icon color="primary">calendar_today</mat-icon>
+          <span><strong>Date:</strong> {{ formatDate(date()) }}</span>
+        </div>
+        <div class="info-item">
+          <mat-icon color="primary">access_time</mat-icon>
+          <span><strong>Time:</strong> {{ session()?.time }}</span>
+        </div>
+      </div>
+
+      <!-- Screen -->
+      <div class="screen">
+        <span>SCREEN</span>
+      </div>
+
+      <!-- Seats Grid -->
+      <div class="seats-container">
+        @for (row of session()?.seats; track rowIndex; let rowIndex = $index) {
+        <div class="seat-row">
+          <span class="row-number">{{ rowIndex + 1 }}</span>
+          @for (seat of row; track seat.number) {
+          <div
+            class="seat"
+            [class.booked]="seat.isBooked"
+            [class.selected]="isSeatSelected(seat)"
+            (click)="handleSeatClick(seat)"
+          >
+            {{ seat.number }}
+          </div>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-box available"></div>
+          <span>Available</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-box selected"></div>
+          <span>Selected</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-box booked"></div>
+          <span>Booked</span>
+        </div>
+      </div>
+
+      <!-- Selected seats info -->
+      @if (selectedSeats().length > 0) {
+      <div class="selected-seats-info">
+        <div class="info-header">
+          <mat-icon color="primary">check_circle</mat-icon>
+          <span class="info-title">Selected seats: {{ selectedSeats().length }}</span>
+        </div>
+        <div class="seats-chips">
+          @for (seat of selectedSeats(); track seat.row + '-' + seat.number) {
+          <mat-chip class="seat-chip"> Row {{ seat.row }}, Seat {{ seat.number }} </mat-chip>
+          }
+        </div>
+      </div>
+      }
+    </div>
+
+    <!-- Actions -->
+    <div class="modal-actions">
+      <button mat-button (click)="handleClose()" color="primary">Cancel</button>
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="selectedSeats().length === 0"
+        (click)="handleBook()"
+      >
+        <mat-icon>event_seat</mat-icon>
+        Book ({{ selectedSeats().length }})
+      </button>
+    </div>
+  </div>
+</div>
+}

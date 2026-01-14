@@ -1,0 +1,34 @@
+<div class="page-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-content">
+      <mat-icon class="cinema-icon">local_movies</mat-icon>
+      <h1 class="header-title">Axels Cinema Booking</h1>
+    </div>
+  </div>
+
+  <!-- Content -->
+  @if (schedule().length > 0) {
+  <div class="content">
+    <app-date-selector
+      [dates]="dates()"
+      [selectedDate]="selectedDate()"
+      (dateSelect)="onDateSelect($event)"
+    />
+    <app-sessions-list [sessions]="currentSessions()" (sessionSelect)="onSessionSelected($event)" />
+  </div>
+  } @else {
+  <div class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+  }
+
+  <!-- Booking Modal -->
+  <app-booking-modal
+    [open]="isModalOpen()"
+    [date]="selectedDate()"
+    [session]="selectedSession()"
+    (close)="closeModal()"
+    (book)="handleBook($event)"
+  />
+</div>

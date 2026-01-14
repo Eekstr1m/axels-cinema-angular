@@ -1,0 +1,126 @@
+<form class="payment-form" (submit)="onSubmit($event)">
+  <!-- Personal Information -->
+  <div class="section">
+    <h2 class="section-heading">
+      <mat-icon>person</mat-icon>
+      Personal Information
+    </h2>
+
+    <div class="form-grid">
+      <!-- Full Name -->
+      <div class="full-width">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input matInput type="text" [formField]="paymentForm.fullName" placeholder="John Doe" />
+        </mat-form-field>
+        @if (paymentForm.fullName().touched() && paymentForm.fullName().invalid()) {
+        <div class="error-list">
+          @for (error of paymentForm.fullName().errors(); track error) {
+          <mat-error>{{ error.message }}</mat-error>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="half-width">
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            [formField]="paymentForm.email"
+            placeholder="john.doe@gmail.com"
+          />
+        </mat-form-field>
+        @if (paymentForm.email().touched() && paymentForm.email().invalid()) {
+        <div class="error-list">
+          @for (error of paymentForm.email().errors(); track error) {
+          <mat-error>{{ error.message }}</mat-error>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Phone Number -->
+      <div class="half-width">
+        <mat-form-field appearance="outline">
+          <mat-label>Phone Number</mat-label>
+          <input matInput type="tel" [formField]="paymentForm.phone" placeholder="+1234567890" />
+        </mat-form-field>
+        @if (paymentForm.phone().touched() && paymentForm.phone().invalid()) {
+        <div class="error-list">
+          @for (error of paymentForm.phone().errors(); track error) {
+          <mat-error>{{ error.message }}</mat-error>
+          }
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-heading">
+      <mat-icon>person</mat-icon>
+      Personal Information
+    </h2>
+
+    <div class="form-grid">
+      <!-- Card Number -->
+      <div class="full-width">
+        <mat-form-field appearance="outline">
+          <mat-label>Card Number</mat-label>
+          <input
+            matInput
+            type="text"
+            [formField]="paymentForm.cardNumber"
+            placeholder="1234 5678 9012 3456"
+          />
+        </mat-form-field>
+        @if (paymentForm.cardNumber().touched() && paymentForm.cardNumber().invalid()) {
+        <div class="error-list">
+          @for (error of paymentForm.cardNumber().errors(); track error) {
+          <mat-error>{{ error.message }}</mat-error>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Expiry Date -->
+      <div class="half-width">
+        <mat-form-field appearance="outline">
+          <mat-label>Expiry Date</mat-label>
+          <input matInput type="text" [formField]="paymentForm.expiryDate" placeholder="MM/YY" />
+        </mat-form-field>
+        @if (paymentForm.expiryDate().touched() && paymentForm.expiryDate().invalid()) {
+        <div class="error-list">
+          @for (error of paymentForm.expiryDate().errors(); track error) {
+          <mat-error>{{ error.message }}</mat-error>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- CVV -->
+      <div class="half-width">
+        <mat-form-field appearance="outline">
+          <mat-label>CVV</mat-label>
+          <input matInput type="text" [formField]="paymentForm.cvv" placeholder="123" />
+        </mat-form-field>
+        @if (paymentForm.cvv().touched() && paymentForm.cvv().invalid()) {
+        <div class="error-list">
+          @for (error of paymentForm.cvv().errors(); track error) {
+          <mat-error>{{ error.message }}</mat-error>
+          }
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button matButton="filled" type="submit">
+      <mat-icon>check_circle</mat-icon>
+      Confirm Payment
+    </button>
+  </div>
+</form>

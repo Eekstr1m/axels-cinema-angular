@@ -1,0 +1,61 @@
+.session-list-container {
+  margin-bottom: 2rem;
+}
+
+.sessions-heading {
+  margin-bottom: 2rem;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--mat-sys-on-surface);
+}
+
+.sessions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  max-width: 100%;
+
+  @media (min-width: 1025px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.session-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 1rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.12);
+  }
+
+  mat-card-content {
+    padding: 0;
+  }
+}
+
+.time-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.session-time-text {
+  font-weight: 600;
+  font-size: 1.25rem;
+}

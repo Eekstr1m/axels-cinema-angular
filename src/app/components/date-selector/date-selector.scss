@@ -1,0 +1,55 @@
+.date-selector-container {
+  margin-bottom: 2rem;
+}
+
+.dates-heading {
+  margin-bottom: 2rem;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--mat-sys-on-surface);
+}
+
+.dates-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+
+  mat-chip-option {
+    min-width: 120px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    // Hide the default chip graphic and checkmark
+    ::ng-deep .mat-mdc-chip-graphic,
+    ::ng-deep .mdc-evolution-chip__checkmark {
+      display: none;
+    }
+
+    // Center text inside chip
+    ::ng-deep .mdc-evolution-chip__action {
+      width: 100%;
+      justify-content: center;
+    }
+
+    &.selected {
+      font-weight: 600;
+      background-color: var(--mat-sys-primary);
+
+      // Change text color to white for selected chip
+      ::ng-deep .mdc-evolution-chip__text-label,
+      ::ng-deep .mat-mdc-chip-action-label {
+        color: #ffffff !important;
+      }
+    }
+
+    &:not(.selected) {
+      font-weight: 400;
+
+      &:hover {
+        background-color: var(--mat-sys-surface-variant);
+      }
+    }
+  }
+}

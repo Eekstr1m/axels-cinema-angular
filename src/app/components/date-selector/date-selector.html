@@ -1,0 +1,14 @@
+<div class="date-selector-container">
+  <h2 class="dates-heading">Select a date</h2>
+  <div class="dates-grid">
+    @for (date of dates(); track date) {
+    <mat-chip-option
+      [selected]="isSelected(date)"
+      (click)="onDateClick(date)"
+      [class.selected]="isSelected(date)"
+    >
+      <span class="chip-label">{{ formatDate(date) }}</span>
+    </mat-chip-option>
+    }
+  </div>
+</div>
